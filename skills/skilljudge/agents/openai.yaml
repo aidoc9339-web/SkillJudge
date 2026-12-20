@@ -1,0 +1,4 @@
+interface:
+  display_name: "SkillJudge"
+  short_description: "Check 2D attack reach, timing, hits and telegraphs"
+  default_prompt: "Use $skilljudge to check my exported attacks and report discrepancies."

@@ -1,0 +1,17 @@
+{
+  "version": 1,
+  "name": "Lunar Pulse",
+  "visual": { "x": 0, "y": 0, "r": 120 },
+  "damage": { "x": 0, "y": 0, "r": 120 },
+  "telegraphMs": 0,
+  "minWarningMs": 300,
+  "visualStartMs": 500,
+  "visualEndMs": 850,
+  "damageStartMs": 500,
+  "damageEndMs": 850,
+  "expectedHits": 1,
+  "hitsMs": [500],
+  "mirror": { "x": 0, "y": 0, "r": 120 },
+  "tolerance": 3,
+  "timeToleranceMs": 20
+}

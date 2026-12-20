@@ -1,0 +1,17 @@
+{
+  "version": 1,
+  "name": "Solar Burst",
+  "visual": { "x": 0, "y": 0, "r": 120 },
+  "damage": { "x": 24, "y": 0, "r": 155 },
+  "telegraphMs": 0,
+  "minWarningMs": 300,
+  "visualStartMs": 500,
+  "visualEndMs": 850,
+  "damageStartMs": 350,
+  "damageEndMs": 940,
+  "expectedHits": 1,
+  "hitsMs": [350, 860],
+  "mirror": { "x": 24, "y": 0, "r": 155 },
+  "tolerance": 3,
+  "timeToleranceMs": 20
+}

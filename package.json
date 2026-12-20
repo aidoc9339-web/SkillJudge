@@ -1,0 +1,15 @@
+{
+  "name": "skilljudge",
+  "version": "1.0.0",
+  "license": "MIT",
+  "bin": {
+    "skilljudge": "cli.js"
+  },
+  "scripts": {
+    "test": "node --test"
+  },
+  "engines": {
+    "node": ">=20"
+  },
+  "private": true
+}

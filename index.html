@@ -1,0 +1,314 @@
+<!doctype html>
+<html lang="ko">
+  <meta charset="utf-8" /><meta
+    name="viewport"
+    content="width=device-width,initial-scale=1"
+  /><title>SkillJudge • 2D</title>
+  <style>
+    * {
+      box-sizing: border-box;
+    }
+    body {
+      margin: 0;
+      background: #090d15;
+      color: #edf2fb;
+      font:
+        14px/1.55 "Segoe UI",
+        "Malgun Gothic",
+        sans-serif;
+      --mint: #5fe4ca;
+      --red: #ff887b;
+      --line: #293449;
+    }
+    header,
+    section,
+    .row,
+    .legend {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+    header {
+      padding: 19px 4%;
+      border-bottom: 1px solid var(--line);
+    }
+    b {
+      font-size: 22px;
+      letter-spacing: -1px;
+    }
+    b span,
+    .mint {
+      color: var(--mint);
+    }
+    small,
+    label,
+    .hint {
+      color: #9fadc3;
+    }
+    button,
+    input,
+    textarea {
+      color: inherit;
+      background: #161f30;
+      border: 1px solid #324057;
+      border-radius: 7px;
+      padding: 9px 13px;
+      font: inherit;
+    }
+    button {
+      cursor: pointer;
+      font-weight: 600;
+    }
+    button:hover {
+      border-color: var(--mint);
+    }
+    .push {
+      margin-left: auto;
+    }
+    .primary {
+      background: var(--mint);
+      color: #071920;
+    }
+    main {
+      max-width: 1360px;
+      margin: auto;
+      padding: 24px 4%;
+    }
+    section {
+      margin-bottom: 20px;
+    }
+    h1,
+    h3 {
+      margin: 0;
+    }
+    h1 {
+      font-size: 26px;
+      overflow-wrap: anywhere;
+    }
+    h3 {
+      font-size: 16px;
+    }
+    .grid {
+      display: grid;
+      grid-template-columns: 1.4fr 1fr;
+      gap: 20px;
+      align-items: start;
+    }
+    article {
+      min-width: 0;
+      background: #101725;
+      border: 1px solid var(--line);
+      border-radius: 14px;
+      overflow: hidden;
+      margin-bottom: 16px;
+    }
+    .pad {
+      padding: 18px 20px;
+    }
+    canvas {
+      display: block;
+      width: 100%;
+      background: radial-gradient(circle, #172635, #0a101b 73%);
+    }
+    .legend {
+      justify-content: center;
+      font-size: 13px;
+      padding: 12px;
+      border-bottom: 1px solid var(--line);
+      gap: 22px;
+    }
+    .red {
+      color: var(--red);
+    }
+    .issue {
+      padding: 10px 0;
+      border-top: 1px solid var(--line);
+      display: flex;
+      gap: 10px;
+      justify-content: space-between;
+    }
+    .issue span {
+      overflow-wrap: anywhere;
+    }
+    code,
+    .mono {
+      font:
+        13px Consolas,
+        monospace;
+    }
+    code {
+      color: var(--red);
+    }
+    .track {
+      height: 9px;
+      border-radius: 8px;
+      background: #222e41;
+      flex: 1;
+      position: relative;
+    }
+    .bar {
+      position: absolute;
+      height: 100%;
+      border-radius: 5px;
+    }
+    .time {
+      display: flex;
+      align-items: center;
+      gap: 16px;
+      margin-top: 14px;
+    }
+    .time label {
+      width: 65px;
+    }
+    .time code {
+      width: 105px;
+      text-align: right;
+      color: #c4cde0;
+    }
+    .fields {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 9px;
+      margin: 10px 0 16px;
+    }
+    input,
+    textarea {
+      width: 100%;
+      min-width: 0;
+      padding: 7px;
+      color: white;
+      margin-top: 3px;
+    }
+    input[type="checkbox"] {
+      width: auto;
+    }
+    textarea {
+      font:
+        13px/1.6 Consolas,
+        monospace;
+      resize: vertical;
+    }
+    summary {
+      cursor: pointer;
+      margin: 10px 0;
+    }
+    #msg {
+      color: #ffce82;
+      overflow-wrap: anywhere;
+    }
+    #status {
+      border-radius: 6px;
+      background: #222837;
+      padding: 6px 12px;
+    }
+    #results {
+      margin-top: 13px;
+    }
+    .hint {
+      font-size: 13px;
+      margin: 10px 0;
+    }
+    .fields label {
+      font-size: 12px;
+    }
+    #draft {
+      accent-color: orange;
+    }
+    @media (max-width: 890px) {
+      .grid {
+        grid-template-columns: 1fr;
+      }
+      header small {
+        display: none;
+      }
+      .pad {
+        padding: 14px;
+      }
+      button {
+        padding: 8px;
+      }
+      h1 {
+        font-size: 22px;
+      }
+    }
+  </style>
+  <header>
+    <svg
+      width="33"
+      height="33"
+      viewBox="0 0 36 36"
+      fill="none"
+      stroke="#5fe4ca"
+      stroke-width="3"
+    >
+      <circle cx="18" cy="18" r="14" />
+      <path d="M10 18l6 6 11-13M18 0v7M0 18h7" /></svg
+    ><b>Skill<span>Judge</span></b
+    ><small>v1.0 / 2D</small><button class="push" id="lang">EN</button
+    ><button id="open"></button
+    ><input hidden type="file" id="file" accept=".json" /><button
+      class="primary"
+      id="save"
+    ></button>
+  </header>
+  <main>
+    <section>
+      <h1 id="title"></h1>
+      <strong id="status"></strong><button class="push" id="sample"></button
+      ><button id="report"></button>
+    </section>
+    <div class="grid">
+      <div>
+        <article>
+          <canvas width="1200" height="720" id="plot"></canvas>
+          <div class="legend">
+            <span class="mint" id="vis"></span><span class="red" id="dmg"></span
+            ><span id="origin"></span>
+          </div>
+          <div class="pad">
+            <details>
+              <summary id="overlay"></summary>
+              <input type="file" id="png" accept="image/png" />
+              <div class="fields">
+                <label id="colsLabel"></label><label id="rowsLabel"></label
+                ><label id="widthLabel"></label>
+              </div>
+              <label id="frameLabel"></label
+              ><input
+                type="range"
+                id="frame"
+                min="1"
+                max="1"
+                value="1"
+              /><button id="clear"></button>
+            </details>
+            <h3 id="time"></h3>
+            <div id="tracks"></div>
+          </div>
+        </article>
+        <article class="pad">
+          <h3 id="checks"></h3>
+          <div id="results"></div>
+          <div class="hint" id="mirror"></div>
+        </article>
+      </div>
+      <article class="pad">
+        <h3 id="edit"></h3>
+        <div id="msg" role="alert"></div>
+        <div id="fields"></div>
+        <label
+          ><input type="checkbox" id="draft" /> <span id="draftLabel"></span
+        ></label>
+        <div class="hint" id="note"></div>
+        <details>
+          <summary id="raw"></summary>
+          <textarea id="json" rows="18" spellcheck="false"></textarea
+          ><button id="apply"></button>
+        </details>
+      </article>
+    </div>
+  </main>
+  <script src="judge.js"></script>
+  <script src="ui.js"></script>
+</html>
